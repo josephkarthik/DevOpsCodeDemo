@@ -1,0 +1,20 @@
+pipeline{
+    agent any
+    parameters{
+        //datetype(name: 'give-param-name', defaultValue: 'give-default-value', description: 'give-description')
+        string(name: 'name', defaultValue: 'John', description: 'name of the person')
+        string(name: 'tool', defaultValue: 'Jenkins', description: 'tool to learn')
+        choice(name: 'environment', choices: ['dev', 'qa', 'prod'], description: 'choose the environment')
+        choice(name: 'branch', choices: ['master', 'dev', 'qa'], description: 'choose the branch')
+    }
+    stages{
+        stage('Display Parameters'){
+            steps{
+                echo "Name: ${params.name}"
+                echo "Tool: ${params.tool}"
+                echo "Environment: ${params.environment}"
+                echo "Branch: ${params.branch}"
+            }
+        }
+    }
+}
