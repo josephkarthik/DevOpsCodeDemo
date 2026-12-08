@@ -1,0 +1,43 @@
+pipeline{
+    agent any
+    tools{
+        maven 'mymaven'
+    }
+    parameters{
+        choice(name: 'ENV', choices: ['', 'DEV', 'QA'], description: 'Select the environment to deploy')
+    }
+    stages{
+        stage('Build for Dev environment'){
+            when {
+                expression { 
+                    params.ENV == 'DEV' 
+                }
+            }
+            steps{
+                git 'https://github.com/josephkarthik/DevOpsCodeDemo.git'
+                sh 'mvn compile' 
+            }
+            post{
+                success{
+                    echo 'Build for Dev environment is successful'
+                }
+            }
+        }
+        stage('Build for QA environment'){
+            when {
+                expression { 
+                    params.ENV == 'QA' 
+                }  
+           }
+            steps{
+                git 'https://github.com/josephkarthik/DevOpsCodeDemo.git'
+                sh 'mvn pmd:pmd'
+            }
+            post{
+                success{
+                    echo 'Build for QA environment is successful'
+                }
+            }
+        }
+    }
+}
