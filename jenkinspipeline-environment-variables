@@ -1,0 +1,36 @@
+pipeline{
+    agent any
+    tools{
+        maven 'mymaven'
+    }
+    environment{
+        BUILD_ENV = 'dev' //this environment variable is available in all stages of pipeline
+        TEST_ENV = 'dev_test' //this environment variable is available in all stages of pipeline
+    }
+    stages{
+        stage('checkout the code'){
+            steps{
+                echo "The build environment is ${BUILD_ENV}" //using the env variable in the stage
+                git 'https://github.com/josephkarthik/DevOpsCodeDemo.git'
+            }      
+        }
+    stage('code review'){
+        environment{
+            REVIEW_ENV = 'Dev-code-reviewed'
+            //this environment variable is only available in this stage 
+        }
+        steps{
+            echo "The test environment is ${BUILD_ENV}" //using the env variable in the stage
+            echo "The test environment is ${REVIEW_ENV}"  //using the stage variable in the stage
+            sh 'mvn pmd:pmd'
+        }
+    }
+    stage('code testing'){
+        steps{
+            echo "The test environment is ${BUILD_ENV}" //using the env variable in the stage
+            echo "The test environment is ${TEST_ENV}"  //using the stage variable in the stage
+            sh 'mvn test'
+        } 
+    }  
+}
+}
