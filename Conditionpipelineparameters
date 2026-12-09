@@ -32,10 +32,12 @@ pipeline{
             steps{
                 git 'https://github.com/josephkarthik/DevOpsCodeDemo.git'
                 sh 'mvn pmd:pmd'
+                sh 'mvn test'
             }
             post{
                 success{
                     echo 'Build for QA environment is successful'
+                    recordIssues sourceCodeRetention: 'LAST_BUILD', tools: [pmdParser(pattern: '**/pmd.xml')]
                 }
             }
         }
